@@ -1,0 +1,38 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hungry/features/auth/data/repos/auth_repo_imp.dart';
+import 'package:hungry/features/auth/presentation/manager/auth/auth_cubit.dart';
+import 'package:hungry/features/root/presentation/manager/cubit/root_cubit.dart';
+import 'package:hungry/features/splash/presentation/views/splash_view.dart';
+
+void main() {
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => AuthCubit(authRepo: AuthRepoImp())),
+        BlocProvider(create: (context) => RootCubit(), child: const Hungry()),
+      ],
+      child: const Hungry(),
+    ),
+  );
+}
+
+class Hungry extends StatelessWidget {
+  const Hungry({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ScreenUtilInit(
+      minTextAdapt: true,
+      splitScreenMode: true,
+      designSize: Size(375, 812),
+      builder: (context, child) {
+        return MaterialApp(
+          home: SplashView(),
+          debugShowCheckedModeBanner: false,
+        );
+      },
+    );
+  }
+}

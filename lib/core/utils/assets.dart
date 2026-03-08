@@ -1,0 +1,69 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+
+class Assets {
+  static final hungryImg = SvgPicture.asset('assets/splash_assets/Hungry_.svg');
+}
+
+class Styles {
+  static final styleInter15 = TextStyle(
+    fontSize: 15,
+    fontWeight: FontWeight.w600,
+    fontFamily: 'inter',
+    color: Colors.white,
+  );
+  static final styleInter16 = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w500,
+    color: Colors.white,
+    fontFamily: 'poppins',
+  );
+
+  static final styleInter18 = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w600,
+    fontFamily: 'inter',
+    color: Colors.white,
+  );
+  static final styleRoboto12 = TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeight.w500,
+    color: Colors.white,
+    fontFamily: 'roboto',
+  );
+  static final styleRoboto14 = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    color: Colors.white,
+    fontFamily: 'roboto',
+  );
+  static final styleRoboto15 = TextStyle(
+    fontSize: 15,
+    fontWeight: FontWeight.w600,
+    color: Colors.white,
+    fontFamily: 'roboto',
+  );
+  static final styleRoboto16 = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
+    fontFamily: 'roboto',
+  );
+  static final styleRoboto18 = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w500,
+    color: Colors.black,
+    fontFamily: 'roboto',
+  );
+  static final stylePoppins18 = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w500,
+    color: Colors.white,
+    fontFamily: 'poppins',
+  );
+  static final styleReemKufiInk32 = TextStyle(
+    fontSize: 32,
+    fontWeight: FontWeight.w400,
+    color: Colors.black,
+    fontFamily: 'poppins',
+  );
+}
