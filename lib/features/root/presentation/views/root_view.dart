@@ -7,7 +7,6 @@ import 'package:hungry/constants.dart';
 import 'package:hungry/features/home/presentation/views/home_view.dart';
 import 'package:hungry/features/root/presentation/manager/cubit/root_cubit.dart';
 import 'package:hungry/features/root/presentation/manager/cubit/root_states.dart';
-import 'package:cupertino_icons/cupertino_icons.dart';
 
 class RootView extends StatelessWidget {
   RootView({super.key});

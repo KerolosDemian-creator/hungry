@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hungry/features/auth/data/repos/auth_repo_imp.dart';
 import 'package:hungry/features/auth/presentation/manager/auth/auth_cubit.dart';
+import 'package:hungry/features/product_details/presentation/manager/slider_cubit/slider_cubit.dart';
 import 'package:hungry/features/root/presentation/manager/cubit/root_cubit.dart';
 import 'package:hungry/features/splash/presentation/views/splash_view.dart';
 
@@ -11,7 +12,8 @@ void main() {
     MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => AuthCubit(authRepo: AuthRepoImp())),
-        BlocProvider(create: (context) => RootCubit(), child: const Hungry()),
+        BlocProvider(create: (context) => RootCubit()),
+        BlocProvider(create: (context) => SliderCubit()),
       ],
       child: const Hungry(),
     ),
