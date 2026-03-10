@@ -7,6 +7,10 @@ class CartView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: CustomAppBar(), body: CartBody());
+    return Scaffold(
+      appBar: CustomAppBar(),
+      body: CartBody(),
+      resizeToAvoidBottomInset: false,
+    );
   }
 }

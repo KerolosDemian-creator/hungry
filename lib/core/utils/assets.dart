@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hungry/constants.dart';
 
 class Assets {
   static final hungryImg = SvgPicture.asset('assets/splash_assets/Hungry_.svg');
@@ -54,16 +55,34 @@ class Styles {
     color: Colors.black,
     fontFamily: 'roboto',
   );
+  static final styleRoboto20 = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w500,
+    color: Colors.white,
+    fontFamily: 'roboto',
+  );
   static final stylePoppins18 = TextStyle(
     fontSize: 18,
     fontWeight: FontWeight.w500,
     color: Colors.white,
     fontFamily: 'poppins',
   );
+  static final stylePoppins20 = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w500,
+    color: Colors.black,
+    fontFamily: 'poppins',
+  );
   static final styleReemKufiInk32 = TextStyle(
     fontSize: 32,
     fontWeight: FontWeight.w400,
     color: Colors.black,
-    fontFamily: 'poppins',
+    fontFamily: 'reemKufiInk',
+  );
+  static final styleReemKufiInk18 = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w400,
+    color: kGreyColor,
+    fontFamily: 'reemKufiInk',
   );
 }

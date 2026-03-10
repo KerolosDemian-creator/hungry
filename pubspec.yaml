@@ -67,6 +67,7 @@ flutter:
     - assets/home_assets/
     - assets/bottom_nav_bar_assets/
     - assets/product_details/
+    - assets/check_out_assets/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -83,23 +84,19 @@ flutter:
     - family: inter
       fonts:
         - asset: assets/fonts/Inter-VariableFont_opsz,wght.ttf
-        # - asset: fonts/Schyler-Italic.ttf
-        #   style: italic
+
     - family: roboto
       fonts:
         - asset: assets/fonts/Roboto-VariableFont_wdth,wght.ttf
-          # - asset: fonts/TrajanPro_Bold.ttf
-    #         - weight: 700
+
     - family: poppins
       fonts:
         - asset: assets/fonts/Poppins-Medium.ttf
-        #       - asset: fonts/TrajanPro_Bold.ttf
-        - weight: 500
+          weight: 500
 
     - family: reemKufiInk
-    - fonts:
+      fonts:
         - asset: assets/fonts/ReemKufiInk-Regular.ttf
-        #       - asset: fonts/TrajanPro_Bold.ttf
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package

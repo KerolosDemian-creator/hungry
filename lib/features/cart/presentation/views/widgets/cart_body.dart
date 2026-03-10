@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hungry/core/utils/total_price_row.dart';
 import 'package:hungry/features/cart/presentation/views/widgets/cart_product_item.dart';
+import 'package:hungry/features/check_out/presentation/views/check_out_view.dart';
 
 class CartBody extends StatelessWidget {
   const CartBody({super.key});
@@ -23,7 +24,15 @@ class CartBody extends StatelessWidget {
             CartProductItem(),
             CartProductItem(),
             CartProductItem(),
-            TotalPriceRow(),
+            TotalPriceRow(
+              textButton: 'Checkout',
+              ontab: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => CheckOutView()),
+                );
+              },
+            ),
           ],
         ),
       ),

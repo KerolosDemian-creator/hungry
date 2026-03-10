@@ -55,7 +55,7 @@ class ProductDatailsBody extends StatelessWidget {
               ],
             ),
           ),
-          TotalPriceRow(),
+          TotalPriceRow(textButton: 'Add To Cart', ontab: () {}),
         ],
       ),
     );
