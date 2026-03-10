@@ -8,7 +8,6 @@ class PaymentContainer extends StatelessWidget {
   const PaymentContainer({
     super.key,
     required this.containerColor,
-
     required this.leadingImage,
     required this.radioValue,
     required this.detailsColumn,

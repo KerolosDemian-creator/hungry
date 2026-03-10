@@ -73,6 +73,12 @@ class Styles {
     color: Colors.black,
     fontFamily: 'poppins',
   );
+  static final stylePoppins30 = TextStyle(
+    fontSize: 30,
+    fontWeight: FontWeight.w700,
+    color: kPrimaryColor,
+    fontFamily: 'poppins',
+  );
   static final styleReemKufiInk32 = TextStyle(
     fontSize: 32,
     fontWeight: FontWeight.w400,
