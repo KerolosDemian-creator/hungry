@@ -6,7 +6,6 @@ import 'package:hungry/features/auth/presentation/manager/auth/auth_cubit.dart';
 import 'package:hungry/features/auth/presentation/manager/auth/auth_states.dart';
 import 'package:hungry/features/auth/presentation/views/widgets/auth_button.dart';
 import 'package:hungry/features/auth/presentation/views/widgets/form_field.dart';
-import 'package:hungry/features/home/presentation/views/home_view.dart';
 import 'package:hungry/features/root/presentation/views/root_view.dart';
 
 class SignUpBody extends StatelessWidget {

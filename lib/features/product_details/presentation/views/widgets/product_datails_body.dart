@@ -5,7 +5,7 @@ import 'package:hungry/core/utils/assets.dart';
 import 'package:hungry/features/product_details/presentation/views/widgets/burger_container_details_right_side.dart';
 import 'package:hungry/features/product_details/presentation/views/widgets/side_options_scroll.dart';
 import 'package:hungry/features/product_details/presentation/views/widgets/toppings_scroll.dart';
-import 'package:hungry/features/product_details/presentation/views/widgets/total_price_row.dart';
+import 'package:hungry/core/utils/total_price_row.dart';
 
 class ProductDatailsBody extends StatelessWidget {
   const ProductDatailsBody({super.key});

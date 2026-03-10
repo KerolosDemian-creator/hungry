@@ -7,10 +7,6 @@ class ProductDetailsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: ProductDatailsBody(),
-      appBar: CustomAppBar(),
-    );
+    return Scaffold(body: ProductDatailsBody(), appBar: CustomAppBar());
   }
 }
