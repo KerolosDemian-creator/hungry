@@ -5,7 +5,10 @@ import 'package:hungry/features/auth/data/repos/auth_repo.dart';
 
 class AuthRepoImp implements AuthRepo {
   @override
-  Future<Either<Failure, UserModel>> login(String name, String email) async {
+  Future<Either<AuthFailure, UserModel>> login(
+    String name,
+    String email,
+  ) async {
     try {
       // مثال بسيط: دائماً فشل لتجربة
       return left(UserNotFoundFailure());
@@ -15,17 +18,22 @@ class AuthRepoImp implements AuthRepo {
   }
 
   @override
-  Future<Either<Failure, UserModel>> signUp(
+  Future<Either<AuthFailure, UserModel>> signUp(
     String name,
     String email,
     String pass,
     String confirmPass,
   ) async {
     // طباعة debug لأي إدخال
-    print('SignUp Input -> Name: $name, Email: $email, Pass: $pass, Confirm: $confirmPass');
+    print(
+      'SignUp Input -> Name: $name, Email: $email, Pass: $pass, Confirm: $confirmPass',
+    );
 
     // شرط نجاح مبسط لتأكيد الانتقال للـ HomeView
-    if (name.isNotEmpty && email.isNotEmpty && pass.isNotEmpty && confirmPass == pass) {
+    if (name.isNotEmpty &&
+        email.isNotEmpty &&
+        pass.isNotEmpty &&
+        confirmPass == pass) {
       print('SignUp Success ✅');
       return right(UserModel(name: name, email: email, password: pass));
     } else {

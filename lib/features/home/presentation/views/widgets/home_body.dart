@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hungry/core/utils/assets.dart';
 import 'package:hungry/features/auth/presentation/manager/auth/auth_cubit.dart';
 import 'package:hungry/features/auth/presentation/manager/auth/auth_states.dart';
+import 'package:hungry/features/home/presentation/manager/cubit/get_all_products/get_all_products_cubit.dart';
+import 'package:hungry/features/home/presentation/manager/cubit/get_all_products/get_all_products_states.dart';
 import 'package:hungry/features/home/presentation/views/widgets/category_scroll_view.dart';
 import 'package:hungry/features/home/presentation/views/widgets/custom_hello_user_text.dart';
 import 'package:hungry/features/home/presentation/views/widgets/custom_home_appbar.dart';
 import 'package:hungry/features/home/presentation/views/widgets/custom_text_form_field_search.dart';
+import 'package:hungry/features/home/presentation/views/widgets/product_item.dart';
 import 'package:hungry/features/product_details/presentation/views/product_details_view.dart';
 
 class HomeBody extends StatelessWidget {
@@ -15,17 +17,17 @@ class HomeBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<AuthCubit, AuthStates>(
-      builder: (context, state) {
-        if (state is InitialAuthState) {
-          return const Center(child: CircularProgressIndicator());
-        } else if (state is ValidAuthState) {
-          final user = state.user;
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: CustomScrollView(
-              slivers: [
-                SliverAppBar(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: CustomScrollView(
+        slivers: [
+          BlocBuilder<AuthCubit, AuthStates>(
+            builder: (context, state) {
+              if (state is InitialAuthState) {
+                return const Center(child: CircularProgressIndicator());
+              } else if (state is ValidAuthState) {
+                final user = state.user;
+                return SliverAppBar(
                   pinned: false,
                   floating: false,
                   elevation: 0,
@@ -42,20 +44,34 @@ class HomeBody extends StatelessWidget {
                       SizedBox(height: 15.h),
                     ],
                   ),
-                ),
-                SliverToBoxAdapter(
-                  child: Column(
-                    children: [
-                      CustomTextFormFieldSearch(),
-                      SizedBox(height: 32.h),
+                );
+              } else if (state is InValidAuthState) {
+                return SliverToBoxAdapter(
+                  child: Center(child: Text('Invalid auth')),
+                );
+              }
+              return SliverToBoxAdapter(
+                child: Center(child: Text('Something Wrong')),
+              );
+            },
+          ),
+          SliverToBoxAdapter(
+            child: Column(
+              children: [
+                CustomTextFormFieldSearch(),
+                SizedBox(height: 32.h),
 
-                      CategoryScrollView(),
-                      SizedBox(height: 40.h),
-                    ],
-                  ),
-                ),
-                SliverGrid(
+                CategoryScrollView(),
+                SizedBox(height: 40.h),
+              ],
+            ),
+          ),
+          BlocBuilder<GetAllProductsCubit, GetAllProductsStates>(
+            builder: (context, state) {
+              if (state is GetAllProductsSuccessState) {
+                return SliverGrid(
                   delegate: SliverChildBuilderDelegate((context, index) {
+                    final product = state.products[index];
                     return GestureDetector(
                       onTap: () {
                         Navigator.push(
@@ -65,48 +81,33 @@ class HomeBody extends StatelessWidget {
                           ),
                         );
                       },
-                      child: Card(
-                        color: Colors.white,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: Column(
-                            children: [
-                              SizedBox(height: 12.h),
-                              Image.asset(
-                                'assets/home_assets/card_burger_img.png',
-                                fit: BoxFit.cover,
-                              ),
-                              SizedBox(height: 12.h),
-                              Align(
-                                alignment: AlignmentGeometry.centerLeft,
-                                child: Text(
-                                  'Cheeseburger',
-                                  style: Styles.styleRoboto16.copyWith(
-                                    color: Color(0xff3C2F2F),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                      child: ProductItem(
+                        productName: product.name,
+                        productImage: product.image,
+                        productRating: product.rating,
                       ),
                     );
-                  }, childCount: 10),
+                  }, childCount: state.products.length),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
                     childAspectRatio: .79,
                     crossAxisSpacing: .9,
                     mainAxisSpacing: .9,
                   ),
-                ),
-              ],
-            ),
-          );
-        } else if (state is InValidAuthState) {
-          return Center(child: Text('Invalid auth'));
-        }
-        return Center(child: Text('Something Wrong'));
-      },
+                );
+              } else if (state is GetAllProductsFailureState) {
+                return SliverToBoxAdapter(
+                  child: Center(child: Text(state.errMessage)),
+                );
+              } else {
+                return SliverToBoxAdapter(
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              }
+            },
+          ),
+        ],
+      ),
     );
   }
 }

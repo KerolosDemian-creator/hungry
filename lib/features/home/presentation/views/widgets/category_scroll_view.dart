@@ -12,6 +12,7 @@ class CategoryScrollView extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
+          
           CategoryItem(
             text: 'All',
             containerColor: kPrimaryColor,
