@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hungry/features/auth/presentation/manager/auth/auth_cubit.dart';
-import 'package:hungry/features/auth/presentation/manager/auth/auth_states.dart';
+import 'package:hungry/features/auth/presentation/manager/auth/auth_state.dart';
 import 'package:hungry/features/home/presentation/manager/cubit/get_all_products/get_all_products_cubit.dart';
 import 'package:hungry/features/home/presentation/manager/cubit/get_all_products/get_all_products_states.dart';
 import 'package:hungry/features/home/presentation/views/widgets/category_scroll_view.dart';
@@ -21,11 +21,11 @@ class HomeBody extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: CustomScrollView(
         slivers: [
-          BlocBuilder<AuthCubit, AuthStates>(
+          BlocBuilder<AuthCubit, AuthState>(
             builder: (context, state) {
-              if (state is InitialAuthState) {
+              if (state is AuthInitial) {
                 return const Center(child: CircularProgressIndicator());
-              } else if (state is ValidAuthState) {
+              } else if (state is AuthSuccess) {
                 final user = state.user;
                 return SliverAppBar(
                   pinned: false,
@@ -45,7 +45,7 @@ class HomeBody extends StatelessWidget {
                     ],
                   ),
                 );
-              } else if (state is InValidAuthState) {
+              } else if (state is AuthFailure) {
                 return SliverToBoxAdapter(
                   child: Center(child: Text('Invalid auth')),
                 );

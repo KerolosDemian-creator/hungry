@@ -1,3 +1,5 @@
+import 'package:firebase_auth/firebase_auth.dart';
+
 class UserModel {
   final String name;
   final String email;
@@ -6,10 +8,20 @@ class UserModel {
   final String profileImage;
 
   UserModel({
-    this.name = 'Rich Sonic',
+    required this.name,
     required this.email,
     required this.password,
-    this.address = 'Cairo,eg',
-    this.profileImage = 'assets/profile_img.png',
+    required this.address,
+    required this.profileImage,
   });
+
+  factory UserModel.fromFirebaseUser(User user) {
+    return UserModel(
+      name: user.displayName ?? 'User',
+      email: user.email ?? '',
+      password: '',
+      address: 'Cairo,eg',
+      profileImage: user.photoURL ?? 'assets/profile_img.png',
+    );
+  }
 }

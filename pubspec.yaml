@@ -40,6 +40,9 @@ dependencies:
   dartz: ^0.10.1
   dio: ^5.9.2
   equatable: ^2.0.8
+  firebase_auth: ^6.3.0
+  firebase_core: ^4.6.0
+  cloud_firestore: ^6.2.0
 
 dev_dependencies:
   flutter_test:
