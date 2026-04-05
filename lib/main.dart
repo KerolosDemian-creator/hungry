@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hungry/core/api/api_service.dart';
 import 'package:hungry/features/auth/data/repos/auth_repo_imp.dart';
 import 'package:hungry/features/auth/presentation/manager/auth/auth_cubit.dart';
+import 'package:hungry/features/cart/presentation/manager/cubit/cart_cubit/cart_cubit.dart';
 import 'package:hungry/features/check_out/presentation/manager/cubit/payment_method/payment_cubit.dart';
 import 'package:hungry/features/home/data/home_repo/home_repo_imp.dart';
 import 'package:hungry/features/home/presentation/manager/cubit/get_all_products/get_all_products_cubit.dart';
@@ -23,6 +24,8 @@ void main() async {
         BlocProvider(create: (context) => RootCubit()),
         BlocProvider(create: (context) => SliderCubit()),
         BlocProvider(create: (context) => PaymentCubit()),
+        BlocProvider(create: (context) => CartCubit()),
+
         BlocProvider(
           create: (context) => GetAllProductsCubit(
             homeRepo: HomeRepoImp(apiService: ApiService(dio: Dio())),

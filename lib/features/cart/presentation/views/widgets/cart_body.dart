@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hungry/core/utils/assets.dart';
 import 'package:hungry/core/utils/total_price_row.dart';
+import 'package:hungry/features/cart/presentation/manager/cubit/cart_cubit/cart_cubit.dart';
+import 'package:hungry/features/cart/presentation/manager/cubit/cart_cubit/cart_states.dart';
 import 'package:hungry/features/cart/presentation/views/widgets/cart_product_item.dart';
 import 'package:hungry/features/check_out/presentation/views/check_out_view.dart';
 
@@ -9,33 +13,53 @@ class CartBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(height: 12.h),
-            CartProductItem(),
-            SizedBox(height: 25.h),
-            CartProductItem(),
-            SizedBox(height: 25.h),
+    return BlocBuilder<CartCubit, CartStates>(
+      builder: (context, state) {
+        final products = context.read<CartCubit>().cartList;
 
-            CartProductItem(),
-            CartProductItem(),
-            CartProductItem(),
-            CartProductItem(),
-            TotalPriceRow(
-              textButton: 'Checkout',
-              ontab: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => CheckOutView()),
-                );
-              },
-            ),
-          ],
-        ),
-      ),
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            children: [
+              SizedBox(height: 20.h),
+
+              Expanded(
+                child: products.isEmpty
+                    ? Center(
+                        child: Text(
+                          'Your cart is empty',
+                          style: Styles.styleInter18.copyWith(
+                            fontWeight: FontWeight.w500,
+                            color: Colors.black,
+                          ),
+                        ),
+                      )
+                    : ListView.separated(
+                        itemBuilder: (context, index) => CartProductItem(
+                          id: products[index].id,
+                          image: products[index].imageUrl,
+                          name: products[index].name,
+                        ),
+                        separatorBuilder: (context, index) =>
+                            SizedBox(height: 25.h),
+                        itemCount: products.length,
+                      ),
+              ),
+
+              if (products.isNotEmpty)
+                TotalPriceRow(
+                  textButton: 'Checkout',
+                  ontab: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => CheckOutView()),
+                    );
+                  },
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

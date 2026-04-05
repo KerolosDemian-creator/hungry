@@ -29,9 +29,7 @@ class SignUpBody extends StatelessWidget {
 
           Navigator.pushReplacement(
             context,
-            MaterialPageRoute(
-              builder: (_) => RootView(), // ✅
-            ),
+            MaterialPageRoute(builder: (_) => RootView()),
           );
         }
       },
