@@ -85,14 +85,15 @@ class HomeBody extends StatelessWidget {
                         productName: product.name,
                         productImage: product.image,
                         productRating: product.rating,
+                        id: product.id,
                       ),
                     );
                   }, childCount: state.products.length),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
-                    childAspectRatio: .79,
-                    crossAxisSpacing: .9,
-                    mainAxisSpacing: .9,
+                    childAspectRatio: .71,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
                   ),
                 );
               } else if (state is GetAllProductsFailureState) {
