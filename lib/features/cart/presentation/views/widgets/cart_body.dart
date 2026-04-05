@@ -19,43 +19,49 @@ class CartBody extends StatelessWidget {
 
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            children: [
-              SizedBox(height: 20.h),
+          child: CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(child: SizedBox(height: 20.h)),
 
-              Expanded(
-                child: products.isEmpty
-                    ? Center(
-                        child: Text(
-                          'Your cart is empty',
-                          style: Styles.styleInter18.copyWith(
-                            fontWeight: FontWeight.w500,
-                            color: Colors.black,
-                          ),
-                        ),
-                      )
-                    : ListView.separated(
-                        itemBuilder: (context, index) => CartProductItem(
-                          id: products[index].id,
-                          image: products[index].imageUrl,
-                          name: products[index].name,
-                        ),
-                        separatorBuilder: (context, index) =>
-                            SizedBox(height: 25.h),
-                        itemCount: products.length,
+              // ✅ لو فاضي
+              if (products.isEmpty)
+                SliverFillRemaining(
+                  child: Center(
+                    child: Text(
+                      'Your cart is empty',
+                      style: Styles.styleInter18.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: Colors.black,
                       ),
-              ),
-
-              if (products.isNotEmpty)
-                TotalPriceRow(
-                  textButton: 'Checkout',
-                  ontab: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => CheckOutView()),
-                    );
-                  },
+                    ),
+                  ),
                 ),
+
+              // ✅ لو فيه حاجة
+              if (products.isNotEmpty) ...[
+                SliverList.separated(
+                  itemBuilder: (context, index) => CartProductItem(
+                    id: products[index].id,
+                    image: products[index].imageUrl,
+                    name: products[index].name,
+                  ),
+                  separatorBuilder: (context, index) => SizedBox(height: 25.h),
+                  itemCount: products.length,
+                ),
+                SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+                SliverToBoxAdapter(
+                  child: TotalPriceRow(
+                    textButton: 'Checkout',
+                    ontab: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => CheckOutView()),
+                      );
+                    },
+                  ),
+                ),
+                SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+              ],
             ],
           ),
         );
