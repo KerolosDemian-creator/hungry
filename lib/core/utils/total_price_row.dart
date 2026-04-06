@@ -8,8 +8,10 @@ class TotalPriceRow extends StatelessWidget {
     super.key,
     required this.textButton,
     required this.ontab,
+    required this.totalPrice,
   });
   final String textButton;
+  final double totalPrice;
   final GestureTapCallback ontab;
   @override
   Widget build(BuildContext context) {
@@ -44,7 +46,7 @@ class TotalPriceRow extends StatelessWidget {
                         ),
                       ),
                       TextSpan(
-                        text: '18.19',
+                        text: totalPrice.toStringAsFixed(2),
                         style: Styles.styleReemKufiInk32.copyWith(
                           color: Colors.black,
                         ),
@@ -54,9 +56,11 @@ class TotalPriceRow extends StatelessWidget {
                 ),
               ],
             ),
-            GestureDetector(
-              onTap: ontab,
-              child: ActionButton(buttonText: textButton),
+            Expanded(
+              child: GestureDetector(
+                onTap: ontab,
+                child: ActionButton(buttonText: textButton),
+              ),
             ),
           ],
         ),

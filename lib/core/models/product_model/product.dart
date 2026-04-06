@@ -2,19 +2,21 @@ import 'package:equatable/equatable.dart';
 
 class ProductModel extends Equatable {
   final int id;
+  int quantity;
   final String name;
   final String description;
   final String image;
   final double rating;
   final double price;
 
-  const ProductModel({
+  ProductModel({
     required this.id,
     required this.name,
     required this.description,
     required this.image,
     required this.rating,
     required this.price,
+    this.quantity = 1,
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) => ProductModel(
@@ -24,6 +26,7 @@ class ProductModel extends Equatable {
     image: json['image'],
     rating: double.tryParse(json['rating'].toString())!,
     price: double.tryParse(json['price'].toString())!,
+    quantity: json['quantity'] ?? 1,
   );
 
   Map<String, dynamic> toJson() => {
@@ -33,8 +36,17 @@ class ProductModel extends Equatable {
     'image': image,
     'rating': rating,
     'price': price,
+    'quantity': quantity,
   };
 
   @override
-  List<Object?> get props => [id, name, description, image, rating, price];
+  List<Object?> get props => [
+    id,
+    name,
+    description,
+    image,
+    rating,
+    price,
+    quantity,
+  ];
 }

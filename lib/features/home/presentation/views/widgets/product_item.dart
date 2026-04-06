@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hungry/core/models/product_model/product.dart';
 import 'package:hungry/core/utils/assets.dart';
-import 'package:hungry/features/cart/data/model/cart_item_model.dart';
 import 'package:hungry/features/cart/presentation/manager/cubit/cart_cubit/cart_cubit.dart';
 
 class ProductItem extends StatelessWidget {
@@ -11,12 +11,15 @@ class ProductItem extends StatelessWidget {
     required this.productName,
     required this.productImage,
     required this.productRating,
+    required this.productPrice,
     required this.id,
   });
   final String productName;
   final String productImage;
   final double productRating;
   final int id;
+  final double productPrice;
+
   @override
   Widget build(BuildContext context) {
     final isFav = context.watch<CartCubit>().cartList.any(
@@ -70,11 +73,13 @@ class ProductItem extends StatelessWidget {
               IconButton(
                 onPressed: () {
                   context.read<CartCubit>().toggleFavItem(
-                    CartItemModel(
+                    ProductModel(
                       id: id,
                       name: productName,
-                      imageUrl: productImage,
-                      price: 10.0,
+                      description: '',
+                      image: productImage,
+                      rating: productRating,
+                      price: productPrice,
                       quantity: 1,
                     ),
                   );

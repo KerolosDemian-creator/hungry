@@ -1,11 +1,11 @@
-import 'package:hungry/features/cart/data/model/cart_item_model.dart';
+import 'package:hungry/core/models/product_model/product.dart';
 
 abstract class CartStates {}
 
 class CartInitialState extends CartStates {}
 
 class CartUpdatedState extends CartStates {
-  final List<CartItemModel> cartList;
+  final List<ProductModel> cartList;
 
   CartUpdatedState({required this.cartList});
 }

@@ -6,12 +6,13 @@ import 'package:flutter_svg/svg.dart';
 import 'package:hungry/constants.dart';
 import 'package:hungry/features/cart/presentation/views/cart_view.dart';
 import 'package:hungry/features/home/presentation/views/home_view.dart';
+import 'package:hungry/features/profile/presentation/views/profile_screen.dart';
 import 'package:hungry/features/root/presentation/manager/cubit/root_cubit.dart';
 import 'package:hungry/features/root/presentation/manager/cubit/root_states.dart';
 
 class RootView extends StatelessWidget {
   RootView({super.key});
-  List<Widget> pages = [HomeView(), CartView(), Placeholder(), Placeholder()];
+  List<Widget> pages = [HomeView(), CartView(), Placeholder(), ProfileScreen()];
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<RootCubit, RootStates>(
