@@ -1,17 +1,17 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hungry/features/cart/data/model/cart_item_model.dart';
+import 'package:hungry/core/models/product_model/product.dart';
 import 'package:hungry/features/cart/presentation/manager/cubit/cart_cubit/cart_states.dart';
 
 class CartCubit extends Cubit<CartStates> {
   CartCubit() : super(CartInitialState());
-  final List<CartItemModel> cartList = [];
+  final List<ProductModel> cartList = [];
 
   void removeItemFromCartList(int id) {
     cartList.removeWhere((item) => item.id == id);
     updateCartList();
   }
 
-  void addItemToCartList(CartItemModel cartItem) {
+  void addItemToCartList(ProductModel cartItem) {
     cartList.add(cartItem);
     updateCartList();
   }
@@ -20,7 +20,7 @@ class CartCubit extends Cubit<CartStates> {
     emit(CartUpdatedState(cartList: cartList));
   }
 
-  void toggleFavItem(CartItemModel product) {
+  void toggleFavItem(ProductModel product) {
     if (cartList.any((item) => item.id == product.id)) {
       cartList.removeWhere((item) => item.id == product.id);
     } else {
@@ -45,5 +45,13 @@ class CartCubit extends Cubit<CartStates> {
       removeItemFromCartList(id);
       updateCartList();
     }
+  }
+
+  double totalPrice() {
+    double total = 0;
+    for (ProductModel item in cartList) {
+      total += item.price * item.quantity;
+    }
+    return total;
   }
 }

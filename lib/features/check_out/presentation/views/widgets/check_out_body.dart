@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hungry/constants.dart';
 import 'package:hungry/core/utils/assets.dart';
 import 'package:hungry/features/check_out/presentation/views/widgets/order_summary_details.dart';
-import 'package:hungry/features/check_out/presentation/views/widgets/payment_container.dart';
+import 'package:hungry/core/utils/payment_container.dart';
 
 class CheckOutBody extends StatelessWidget {
   const CheckOutBody({super.key});

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hungry/constants.dart';
@@ -6,6 +7,7 @@ import 'package:hungry/core/utils/action_button.dart';
 import 'package:hungry/core/utils/assets.dart';
 import 'package:hungry/core/utils/custom_app_bar/custom_app_bar.dart';
 import 'package:hungry/core/utils/total_price_row.dart';
+import 'package:hungry/features/cart/presentation/manager/cubit/cart_cubit/cart_cubit.dart';
 import 'package:hungry/features/check_out/presentation/views/widgets/check_out_body.dart';
 
 class CheckOutView extends StatelessWidget {
@@ -66,6 +68,7 @@ class CheckOutView extends StatelessWidget {
               },
             );
           },
+          totalPrice: context.read<CartCubit>().totalPrice(),
         ),
       ),
     );

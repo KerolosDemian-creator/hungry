@@ -86,6 +86,7 @@ class HomeBody extends StatelessWidget {
                         productImage: product.image,
                         productRating: product.rating,
                         id: product.id,
+                        productPrice: product.price,
                       ),
                     );
                   }, childCount: state.products.length),

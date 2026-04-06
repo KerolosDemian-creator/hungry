@@ -23,7 +23,6 @@ class CartBody extends StatelessWidget {
             slivers: [
               SliverToBoxAdapter(child: SizedBox(height: 20.h)),
 
-              // ✅ لو فاضي
               if (products.isEmpty)
                 SliverFillRemaining(
                   child: Center(
@@ -37,12 +36,11 @@ class CartBody extends StatelessWidget {
                   ),
                 ),
 
-              // ✅ لو فيه حاجة
               if (products.isNotEmpty) ...[
                 SliverList.separated(
                   itemBuilder: (context, index) => CartProductItem(
                     id: products[index].id,
-                    image: products[index].imageUrl,
+                    image: products[index].image,
                     name: products[index].name,
                   ),
                   separatorBuilder: (context, index) => SizedBox(height: 25.h),
@@ -58,6 +56,7 @@ class CartBody extends StatelessWidget {
                         MaterialPageRoute(builder: (context) => CheckOutView()),
                       );
                     },
+                    totalPrice: context.read<CartCubit>().totalPrice(),
                   ),
                 ),
                 SliverToBoxAdapter(child: SizedBox(height: 20.h)),
