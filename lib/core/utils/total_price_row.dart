@@ -12,7 +12,7 @@ class TotalPriceRow extends StatelessWidget {
   });
   final String textButton;
   final double totalPrice;
-  final GestureTapCallback ontab;
+  final GestureTapCallback? ontab;
   @override
   Widget build(BuildContext context) {
     return Padding(
