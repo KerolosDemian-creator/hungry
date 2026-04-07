@@ -8,6 +8,8 @@ import 'package:hungry/core/utils/assets.dart';
 import 'package:hungry/core/utils/custom_app_bar/custom_app_bar.dart';
 import 'package:hungry/core/utils/total_price_row.dart';
 import 'package:hungry/features/cart/presentation/manager/cubit/cart_cubit/cart_cubit.dart';
+import 'package:hungry/features/check_out/presentation/manager/cubit/firestore_cubit/firestore_cubit.dart';
+import 'package:hungry/features/check_out/presentation/manager/cubit/firestore_cubit/firestore_states.dart';
 import 'package:hungry/features/check_out/presentation/views/widgets/check_out_body.dart';
 
 class CheckOutView extends StatelessWidget {
@@ -18,10 +20,9 @@ class CheckOutView extends StatelessWidget {
     return Scaffold(
       appBar: CustomAppBar(),
       body: CheckOutBody(),
-      bottomNavigationBar: SafeArea(
-        child: TotalPriceRow(
-          textButton: 'Pay Now',
-          ontab: () {
+      bottomNavigationBar: BlocConsumer<FirestoreCubit, FirestoreStates>(
+        listener: (context, state) {
+          if (state is FirestoreSuccessState) {
             showAdaptiveDialog(
               context: context,
               builder: (_) {
@@ -46,15 +47,10 @@ class CheckOutView extends StatelessWidget {
                         SizedBox(height: 25.h),
                         Text('Success !', style: Styles.stylePoppins30),
                         Text(
-                          'Your payment was successful.A receipt for this purchase has been sent to your email.',
-                          maxLines: 4,
-                          style: Styles.styleRoboto14.copyWith(
-                            color: kGreyColor,
-                          ),
+                          'Your payment was successful',
                           textAlign: TextAlign.center,
                         ),
                         SizedBox(height: 50.h),
-
                         GestureDetector(
                           onTap: () {
                             Navigator.pop(context);
@@ -67,9 +63,33 @@ class CheckOutView extends StatelessWidget {
                 );
               },
             );
-          },
-          totalPrice: context.read<CartCubit>().totalPrice(),
-        ),
+          }
+
+          if (state is FirestoreFailureState) {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(state.errMessage)));
+          }
+        },
+
+        builder: (context, state) {
+          return SafeArea(
+            child: TotalPriceRow(
+              textButton: state is FirestoreLoadingState
+                  ? 'Loading...'
+                  : 'Pay Now',
+              ontab: state is FirestoreLoadingState
+                  ? () {}
+                  : () {
+                      context.read<FirestoreCubit>().sendDataToFireStore(
+                        id: "user123",
+                        cartList: context.read<CartCubit>().cartList,
+                      );
+                    },
+              totalPrice: context.read<CartCubit>().totalPrice(),
+            ),
+          );
+        },
       ),
     );
   }
