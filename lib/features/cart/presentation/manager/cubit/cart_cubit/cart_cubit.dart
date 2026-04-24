@@ -11,6 +11,11 @@ class CartCubit extends Cubit<CartStates> {
     updateCartList();
   }
 
+  void clearCart() {
+    cartList.clear();
+    updateCartList();
+  }
+
   void addItemToCartList(ProductModel cartItem) {
     cartList.add(cartItem);
     updateCartList();

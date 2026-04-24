@@ -6,15 +6,23 @@ import 'package:hungry/features/check_out/presentation/manager/cubit/firestore_c
 class FirestoreCubit extends Cubit<FirestoreStates> {
   FirestoreCubit({required this.firestoreRepo})
     : super(FirestoreInitialState());
+
   final FirestoreRepo firestoreRepo;
 
   Future<void> sendDataToFireStore({
-    required String id,
+    required String email,
     required List<ProductModel> cartList,
+    required double totalPrice,
   }) async {
     emit(FirestoreLoadingState());
+
     try {
-      await firestoreRepo.sendDataToFireStore(id, cartList);
+      await firestoreRepo.sendDataToFireStore(
+        email: email,
+        cartList: cartList,
+        totalPrice: totalPrice,
+      );
+
       emit(FirestoreSuccessState(cartList: cartList));
     } catch (e) {
       emit(FirestoreFailureState(e.toString()));

@@ -1,16 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hungry/constants.dart';
 import 'package:hungry/core/utils/assets.dart';
+import 'package:hungry/features/cart/presentation/manager/cubit/cart_cubit/cart_cubit.dart';
 import 'package:hungry/features/check_out/presentation/views/widgets/order_summary_details.dart';
 import 'package:hungry/core/utils/payment_container.dart';
 
 class CheckOutBody extends StatelessWidget {
   const CheckOutBody({super.key});
-
   @override
   Widget build(BuildContext context) {
+    final orderPrice = context.read<CartCubit>().totalPrice().toStringAsFixed(
+      2,
+    );
+    final taxesPrice = (context.read<CartCubit>().totalPrice() * 0.08)
+        .toStringAsFixed(2);
+    final deliveryFees = (context.read<CartCubit>().totalPrice() * 0.15)
+        .toStringAsFixed(2);
+    final totalPrice =
+        (context.read<CartCubit>().totalPrice() +
+                double.parse(taxesPrice) +
+                double.parse(deliveryFees))
+            .toStringAsFixed(2);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: SingleChildScrollView(
@@ -31,7 +44,7 @@ class CheckOutBody extends StatelessWidget {
                 children: [
                   OrderSummaryDetails(
                     orderOptionTitle: 'Order',
-                    orderPrice: '\$16.48',
+                    orderPrice: '\$$orderPrice',
                     orderSummaryDetailsStyle: null,
                     orderPricesStyle: null,
                   ),
@@ -39,7 +52,7 @@ class CheckOutBody extends StatelessWidget {
 
                   OrderSummaryDetails(
                     orderOptionTitle: 'Taxes',
-                    orderPrice: '\$0.3',
+                    orderPrice: '\$$taxesPrice',
                     orderSummaryDetailsStyle: null,
                     orderPricesStyle: null,
                   ),
@@ -47,7 +60,7 @@ class CheckOutBody extends StatelessWidget {
 
                   OrderSummaryDetails(
                     orderOptionTitle: 'Delivery fees',
-                    orderPrice: '\$1.5',
+                    orderPrice: '\$$deliveryFees',
                     orderSummaryDetailsStyle: null,
                     orderPricesStyle: null,
                   ),
@@ -58,7 +71,7 @@ class CheckOutBody extends StatelessWidget {
 
                   OrderSummaryDetails(
                     orderOptionTitle: 'Total:',
-                    orderPrice: '\$18.19',
+                    orderPrice: '\$$totalPrice',
                     orderSummaryDetailsStyle: Styles.styleRoboto18.copyWith(
                       fontWeight: FontWeight.w600,
                       color: kBrownColor,

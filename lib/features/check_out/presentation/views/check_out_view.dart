@@ -7,6 +7,8 @@ import 'package:hungry/core/utils/action_button.dart';
 import 'package:hungry/core/utils/assets.dart';
 import 'package:hungry/core/utils/custom_app_bar/custom_app_bar.dart';
 import 'package:hungry/core/utils/total_price_row.dart';
+import 'package:hungry/features/auth/presentation/manager/auth/auth_cubit.dart';
+import 'package:hungry/features/auth/presentation/manager/auth/auth_state.dart';
 import 'package:hungry/features/cart/presentation/manager/cubit/cart_cubit/cart_cubit.dart';
 import 'package:hungry/features/check_out/presentation/manager/cubit/firestore_cubit/firestore_cubit.dart';
 import 'package:hungry/features/check_out/presentation/manager/cubit/firestore_cubit/firestore_states.dart';
@@ -81,10 +83,17 @@ class CheckOutView extends StatelessWidget {
               ontab: state is FirestoreLoadingState
                   ? () {}
                   : () {
-                      context.read<FirestoreCubit>().sendDataToFireStore(
-                        id: "user123",
-                        cartList: context.read<CartCubit>().cartList,
-                      );
+                      final authState = context.read<AuthCubit>().state;
+
+                      if (authState is AuthSuccess) {
+                        context.read<FirestoreCubit>().sendDataToFireStore(
+                          email: authState.user.email,
+                          cartList: context.read<CartCubit>().cartList,
+                          totalPrice: context.read<CartCubit>().totalPrice(),
+                        );
+
+                        context.read<CartCubit>().clearCart();
+                      }
                     },
               totalPrice: context.read<CartCubit>().totalPrice(),
             ),
